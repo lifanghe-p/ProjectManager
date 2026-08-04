@@ -1,0 +1,19 @@
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Local database (SQLite file lives in %LocalAppData%/ProjectManager)
+*.db
+*.db-shm
+*.db-wal
+
+# Local AI working memory (machine-specific, not for the repo)
+.workbuddy/
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
