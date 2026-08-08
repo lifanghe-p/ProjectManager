@@ -23,23 +23,43 @@ public partial class KanbanView : UserControl
         _isDragging = false;
     }
 
+    private void Card_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        // 松手即复位，避免上一次拖拽被取消后残留 true 导致误触
+        _isDragging = false;
+    }
+
     private void Card_PreviewMouseMove(object sender, MouseEventArgs e)
     {
+        if (_isDragging) return; // 防止重复进入拖拽
         if (e.LeftButton != MouseButtonState.Pressed) return;
         if (sender is not FrameworkElement card) return;
+        if (card.DataContext is not TaskItem) return;
 
-        if (!_isDragging)
-        {
-            var pos = e.GetPosition(null);
-            if (Math.Abs(pos.X - _dragStartPoint.X) < 5 && Math.Abs(pos.Y - _dragStartPoint.Y) < 5)
-                return;
-            _isDragging = true;
-        }
+        var pos = e.GetPosition(null);
+        if (Math.Abs(pos.X - _dragStartPoint.X) < 5 && Math.Abs(pos.Y - _dragStartPoint.Y) < 5)
+            return;
 
-        if (card.DataContext is not TaskItem task) return;
-
+        _isDragging = true;
+        var task = (TaskItem)card.DataContext;
         var data = new DataObject("application/pm.task", task.Id);
-        DragDrop.DoDragDrop(card, data, DragDropEffects.Move);
+        try
+        {
+            DragDrop.DoDragDrop(card, data, DragDropEffects.Move);
+        }
+        finally
+        {
+            // 无论拖拽是被接收还是取消，结束后都复位
+            _isDragging = false;
+        }
+    }
+
+    private void Card_GiveFeedback(object sender, GiveFeedbackEventArgs e)
+    {
+        // 拖拽过程中给出光标反馈（可放置=手型，不可放置=禁止）
+        e.UseDefaultCursors = false;
+        Mouse.SetCursor((e.Effects & DragDropEffects.Move) != 0 ? Cursors.Hand : Cursors.No);
+        e.Handled = true;
     }
 
     private void ColumnDragOver(object sender, DragEventArgs e)
@@ -61,6 +81,5 @@ public partial class KanbanView : UserControl
             vm.MoveTask(taskId, columnId);
 
         e.Handled = true;
-        _isDragging = false;
     }
 }

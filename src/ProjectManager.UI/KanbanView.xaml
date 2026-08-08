@@ -39,7 +39,9 @@
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="{x:Type vm:KanbanColumnGroup}">
-                        <materialDesign:Card Margin="6" Width="280" UniformCornerRadius="8">
+                        <materialDesign:Card Margin="6" Width="280" UniformCornerRadius="8"
+                              AllowDrop="True" DragOver="ColumnDragOver" Drop="ColumnDrop"
+                              Tag="{Binding Column.Id}">
                             <DockPanel LastChildFill="True">
                                 <!-- 列头 -->
                                 <Border DockPanel.Dock="Top" CornerRadius="8,8,0,0"
@@ -80,14 +82,15 @@
 
                                 <!-- 卡片放置区 -->
                                 <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="640">
-                                    <StackPanel AllowDrop="True" Drop="ColumnDrop" DragOver="ColumnDragOver"
-                                                Tag="{Binding Column.Id}" MinHeight="90" Margin="8">
+                                    <StackPanel VerticalAlignment="Stretch" Background="Transparent"
+                                                MinHeight="90" Margin="8">
                                         <ItemsControl ItemsSource="{Binding Tasks}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate DataType="{x:Type models:TaskItem}">
                                                     <materialDesign:Card Margin="0,0,0,8" Padding="10" UniformCornerRadius="6"
                                                         PreviewMouseLeftButtonDown="Card_PreviewMouseLeftButtonDown"
                                                         PreviewMouseMove="Card_PreviewMouseMove"
+                                                        GiveFeedback="Card_GiveFeedback"
                                                         Cursor="Hand">
                                                         <StackPanel>
                                                             <StackPanel Orientation="Horizontal">
