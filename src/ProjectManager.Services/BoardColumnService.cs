@@ -20,6 +20,12 @@ public class BoardColumnService : IBoardColumnService
             .ToList();
     }
 
+    public BoardColumn? GetById(Guid id)
+    {
+        using var db = DbContextFactory.Create();
+        return db.BoardColumns.FirstOrDefault(c => c.Id == id);
+    }
+
     public BoardColumn Add(BoardColumn column)
     {
         using var db = DbContextFactory.Create();

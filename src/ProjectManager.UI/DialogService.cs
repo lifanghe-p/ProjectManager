@@ -18,4 +18,11 @@ public class DialogService : IDialogService
         var dlg = new TaskDialog(task, boardColumns, parentCandidates) { Owner = App.Current.MainWindow };
         return dlg.ShowDialog();
     }
+
+    public string? ShowInputDialog(string title, string prompt, string defaultValue = "")
+    {
+        var dlg = new InputDialog(title, prompt, defaultValue) { Owner = App.Current.MainWindow };
+        var result = dlg.ShowDialog();
+        return result == true ? dlg.Value : null;
+    }
 }

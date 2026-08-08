@@ -4,6 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:ProjectManager.UI"
         mc:Ignorable="d"
         Title="项目管理任务系统" Height="760" Width="1280" WindowStartupLocation="CenterScreen">
     <Grid>
@@ -70,35 +71,47 @@
             </DockPanel>
         </Border>
 
-        <!-- 中间任务表 -->
+        <!-- 中间：任务列表 / 看板 切换 -->
         <Grid Grid.Row="1" Grid.Column="1" Margin="8">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,4,4,8">
-                <TextBlock Text="{Binding SelectedProject.Name, StringFormat='任务 · {0}'}"
-                           FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" />
-                <Button Style="{StaticResource MaterialDesignFlatButton}" Command="{Binding EditTaskCommand}" Margin="2">
-                    <materialDesign:PackIcon Kind="Pencil" />
-                </Button>
-                <Button Style="{StaticResource MaterialDesignFlatButton}" Command="{Binding DeleteTaskCommand}" Margin="2">
-                    <materialDesign:PackIcon Kind="Delete" />
-                </Button>
-            </StackPanel>
-            <DataGrid Grid.Row="1" ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}"
-                      AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="编号" Binding="{Binding Code}" Width="Auto" />
-                    <DataGridTextColumn Header="标题" Binding="{Binding Title}" Width="*" />
-                    <DataGridTextColumn Header="优先级" Binding="{Binding Priority}" Width="Auto" />
-                    <DataGridTextColumn Header="负责人" Binding="{Binding Assignee}" Width="Auto" />
-                    <DataGridTextColumn Header="看板列" Binding="{Binding BoardColumn.Name}" Width="Auto" />
-                    <DataGridTextColumn Header="进度" Binding="{Binding Progress, StringFormat='{}{0}%'}" Width="Auto" />
-                    <DataGridTextColumn Header="截止" Binding="{Binding DueDate, StringFormat='{}{0:yyyy-MM-dd}'}" Width="Auto" />
-                    <DataGridTextColumn Header="状态" Binding="{Binding State}" Width="Auto" />
-                </DataGrid.Columns>
-            </DataGrid>
+            <TabControl>
+                <!-- 任务列表 -->
+                <TabItem Header="任务列表">
+                    <Grid Margin="8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,4,4,8">
+                            <TextBlock Text="{Binding SelectedProject.Name, StringFormat='任务 · {0}'}"
+                                       FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button Style="{StaticResource MaterialDesignFlatButton}" Command="{Binding EditTaskCommand}" Margin="2">
+                                <materialDesign:PackIcon Kind="Pencil" />
+                            </Button>
+                            <Button Style="{StaticResource MaterialDesignFlatButton}" Command="{Binding DeleteTaskCommand}" Margin="2">
+                                <materialDesign:PackIcon Kind="Delete" />
+                            </Button>
+                        </StackPanel>
+                        <DataGrid Grid.Row="1" ItemsSource="{Binding Tasks}" SelectedItem="{Binding SelectedTask}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="编号" Binding="{Binding Code}" Width="Auto" />
+                                <DataGridTextColumn Header="标题" Binding="{Binding Title}" Width="*" />
+                                <DataGridTextColumn Header="优先级" Binding="{Binding Priority}" Width="Auto" />
+                                <DataGridTextColumn Header="负责人" Binding="{Binding Assignee}" Width="Auto" />
+                                <DataGridTextColumn Header="看板列" Binding="{Binding BoardColumn.Name}" Width="Auto" />
+                                <DataGridTextColumn Header="进度" Binding="{Binding Progress, StringFormat='{}{0}%'}" Width="Auto" />
+                                <DataGridTextColumn Header="截止" Binding="{Binding DueDate, StringFormat='{}{0:yyyy-MM-dd}'}" Width="Auto" />
+                                <DataGridTextColumn Header="状态" Binding="{Binding State}" Width="Auto" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- 看板 -->
+                <TabItem Header="看板">
+                    <local:KanbanView />
+                </TabItem>
+            </TabControl>
         </Grid>
 
         <!-- 右侧任务详情 -->
